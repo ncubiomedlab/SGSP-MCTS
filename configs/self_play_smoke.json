@@ -1,0 +1,16 @@
+{
+  "simulations": 4,
+  "c_puct": 5.0,
+  "temperature": 1.0,
+  "max_steps": 3,
+  "patience": 3,
+  "stop_on_decrease": false,
+  "dirichlet_alpha": 0.3,
+  "dirichlet_fraction": 0.25,
+  "value_transform_mode": "tanh",
+  "value_center": 0.0,
+  "value_scale": 5.0,
+  "value_target_mode": "post_action",
+  "seed": 7,
+  "status": "synthetic software test configuration; not a study run"
+}

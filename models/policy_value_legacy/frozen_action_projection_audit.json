@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "finding": "The dynamic 24-residue action projection is byte-identical in retained batch 10 and batch 920, while the other 14 tensors changed.",
+  "comparison": {
+    "batch_10_checkpoint_sha256": "a29d39c08380fecd0fd70cd291c33d6d446d83c76aa6e6d2b4f8e7a862a0b745",
+    "batch_920_checkpoint_sha256": "8db1b051deccd85ad219500841e732b0090a5b5b68f52730fd0f6e4fa548df6c",
+    "unchanged_tensors": [
+      {
+        "name": "act_final_24.weight",
+        "shape": [480, 1920],
+        "raw_tensor_bytes": 3686400,
+        "raw_tensor_sha256_in_both_checkpoints": "e1ad1921f5c09d3aee4e9349c3b2dabbab47059388222e0367e37c26362094b1"
+      },
+      {
+        "name": "act_final_24.bias",
+        "shape": [480],
+        "raw_tensor_bytes": 1920,
+        "raw_tensor_sha256_in_both_checkpoints": "c2b1fee16d627d2e22b7bc0b856280b27989c5e883aa6f98858886e43fe72ff3"
+      }
+    ],
+    "changed_tensor_count": 14
+  },
+  "hash_definition": "SHA-256 over each contiguous tensor's raw stored bytes after checkpoint extraction.",
+  "scope_note": "Batch 10 is identified by checksum but is not duplicated in this focused archive. Recalculation requires the matching source artifact."
+}

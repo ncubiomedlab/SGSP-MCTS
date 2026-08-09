@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sgsp-mcts:schema:training-example:1.2",
+  "title": "SGSP-MCTS policy-value training example",
+  "description": "One pre-action state, root visit policy, and explicitly defined transformed reward target.",
+  "type": "object",
+  "required": [
+    "schema_version", "run_id", "episode", "step", "seed", "rng_state_sha256",
+    "sequence", "target_policy", "target_value", "target_definition", "value_transform", "raw_reward",
+    "config_sha256", "model_state_sha256", "surrogate_scores", "predictor_versions"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.2"},
+    "run_id": {"type": "string", "minLength": 1},
+    "episode": {"type": "integer", "minimum": 0},
+    "step": {"type": "integer", "minimum": 0},
+    "seed": {"type": "integer", "minimum": 0},
+    "rng_state_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "sequence": {"type": "string", "pattern": "^[ARNDCQEGHILKMFPSTWYV]+$"},
+    "target_policy": {
+      "oneOf": [
+        {"type": "array", "items": {"type": "number", "minimum": 0}},
+        {"type": "object", "additionalProperties": {"type": "number", "minimum": 0}}
+      ]
+    },
+    "target_value": {"type": "number", "minimum": -1, "maximum": 1},
+    "target_definition": {
+      "enum": ["post_action_reward", "episode_final_reward"],
+      "description": "post_action_reward follows the manuscript's target timing but uses an explicitly recorded prospective transform; episode_final_reward is an optional labeled variant."
+    },
+    "value_transform": {
+      "type": "object",
+      "required": ["mode", "center", "scale"],
+      "properties": {
+        "mode": {"const": "tanh"},
+        "center": {"type": "number"},
+        "scale": {"type": "number", "exclusiveMinimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "raw_reward": {"type": "number", "description": "Untransformed reward selected by target_definition."},
+    "config_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "model_state_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Canonical hash of the named model tensors used for collection; this is not a serialized checkpoint-file hash."
+    },
+    "surrogate_scores": {"type": "object", "minProperties": 1},
+    "predictor_versions": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"minLength": 1},
+      "additionalProperties": {"type": "string", "minLength": 1}
+    },
+    "metadata": {"type": "object"}
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {"target_definition": {"const": "post_action_reward"}},
+        "required": ["target_definition"]
+      },
+      "then": {
+        "required": ["metadata"],
+        "properties": {
+          "metadata": {
+            "required": [
+              "selected_action", "post_action_sequence",
+              "post_action_raw_reward", "post_action_value"
+            ],
+            "properties": {
+              "selected_action": {"type": "integer", "minimum": 0},
+              "post_action_sequence": {
+                "type": "string",
+                "pattern": "^[ARNDCQEGHILKMFPSTWYV]+$"
+              },
+              "post_action_raw_reward": {"type": "number"},
+              "post_action_value": {"type": "number", "minimum": -1, "maximum": 1}
+            }
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

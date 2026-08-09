@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sgsp-mcts"
+version = "0.4.0"
+description = "Surrogate-guided self-play MCTS for antimicrobial peptide sequence optimization"
+readme = "README.md"
+keywords = [
+  "antimicrobial peptides",
+  "monte carlo tree search",
+  "reinforcement learning",
+  "protein design",
+]
+requires-python = ">=3.10,<3.13"
+dependencies = ["numpy>=1.23,<3"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+
+[project.optional-dependencies]
+training = ["torch>=2.10,<3"]
+test = ["pytest>=7"]
+dev = ["build>=1", "pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

@@ -1,0 +1,11 @@
+{
+  "reward": {
+    "mic_weights": {"Sa": 1.0, "Ec": 1.0},
+    "plddt_weight": 0.01,
+    "amp_weight": 1.0,
+    "hemolysis_weight": 1.0,
+    "kl_weight": 0.1,
+    "missing_mic_policy": "omit"
+  },
+  "status": "synthetic software test configuration; not a study run"
+}

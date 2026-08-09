@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "method": "SGSP-MCTS",
+  "amino_acid_order": "ARNDCQEGHILKMFPSTWYV",
+  "state": "20 x L one-hot peptide sequence",
+  "action": "flattened position x 20 single-residue substitution",
+  "shared_trunk": [
+    {"type": "Conv1d", "in_channels": 20, "out_channels": 32, "kernel_size": 3, "activation": "ReLU"},
+    {"type": "Conv1d", "in_channels": 32, "out_channels": 64, "kernel_size": 3, "activation": "ReLU"},
+    {"type": "Conv1d", "in_channels": 64, "out_channels": 128, "kernel_size": 3, "activation": "ReLU"}
+  ],
+  "policy_head": [
+    {"type": "Conv1d", "in_channels": 128, "out_channels": 80, "kernel_size": 3, "activation": "ReLU"},
+    {"type": "Conv1d", "in_channels": 80, "out_channels": 20, "kernel_size": 3, "activation": "ReLU"},
+    {"type": "Linear", "in_features": "20L", "out_features": "20L", "activation": "log_softmax"}
+  ],
+  "value_head": [
+    {"type": "Linear", "in_features": "128L", "out_features": 128, "activation": "ReLU"},
+    {"type": "Linear", "in_features": 128, "out_features": 1, "activation": "tanh"}
+  ],
+  "loss": "(target_value - value)^2 - target_policy^T log(policy) + gamma * ||theta||^2",
+  "target_note": "The maintained target is explicitly transformed to [-1,1]; transform parameters are prospective settings and are recorded per run."
+}

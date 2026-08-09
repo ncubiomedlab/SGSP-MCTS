@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "status": "formula reconstructed from all 1499 retained candidate-evaluation rows; not an authoritative executed-run configuration",
+  "reward": {
+    "mic_weights": {"Sa": 7.5, "Ec": 7.5},
+    "plddt_weight": 0.03,
+    "amp_weight": 1.0,
+    "hemolysis_weight": 2.0,
+    "kl_weight": 0.1,
+    "missing_mic_policy": "omit"
+  },
+  "observed_column_signs": {
+    "loss": "positive reconstructed scalar reward",
+    "fitness": "negative of loss"
+  }
+}

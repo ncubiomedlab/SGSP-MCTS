@@ -1,0 +1,16 @@
+{
+  "simulations": 11,
+  "c_puct": 5.0,
+  "temperature": 1.0,
+  "max_steps": 500,
+  "patience": 10,
+  "stop_on_decrease": true,
+  "dirichlet_alpha": 0.3,
+  "dirichlet_fraction": 0.25,
+  "value_transform_mode": "tanh",
+  "value_center": 0.0,
+  "value_scale": 5.0,
+  "value_target_mode": "post_action",
+  "seed": 70,
+  "status": "Prospective 24-residue template: post-action timing and patience follow the manuscript, while value normalization and exploration-noise settings are not recovered historical settings"
+}
